@@ -48,5 +48,25 @@ app.*.map.json
 .widget_preview/
 
 
-#FireBase Secrets
+# Firebase & credentials (never commit real secrets)
 ios/Runner/GoogleService-Info.plist
+android/app/google-services.json
+lib/firebase_options.dart
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Signing / keystore material
+*.key
+*.jks
+*.keystore
+key.properties
+
+# iOS signing profiles
+*.mobileprovision
+*.p12
+
+# Google service account credentials
+*service-account*.json
