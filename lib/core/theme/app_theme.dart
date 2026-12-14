@@ -32,9 +32,7 @@ abstract final class AppTheme {
         elevation: 0,
         scrolledUnderElevation: 0,
         centerTitle: false,
-        titleTextStyle: AppTextStyles.headlineMd(
-          color: AppColors.onSurface,
-        ),
+        titleTextStyle: AppTextStyles.headlineMd(color: AppColors.onSurface),
         iconTheme: IconThemeData(
           color: AppColors.onSurface,
           size: AppDimensions.iconLg.r,
@@ -61,18 +59,10 @@ abstract final class AppTheme {
           horizontal: AppDimensions.space16.w,
           vertical: AppDimensions.space12.h,
         ),
-        labelStyle: AppTextStyles.bodyMd(
-          color: AppColors.onSurfaceVariant,
-        ),
-        floatingLabelStyle: AppTextStyles.labelLg(
-          color: AppColors.primary,
-        ),
-        hintStyle: AppTextStyles.bodyMd(
-          color: AppColors.onSurfaceVariant,
-        ),
-        helperStyle: AppTextStyles.bodySm(
-          color: AppColors.onSurfaceVariant,
-        ),
+        labelStyle: AppTextStyles.bodyMd(color: AppColors.onSurfaceVariant),
+        floatingLabelStyle: AppTextStyles.labelLg(color: AppColors.primary),
+        hintStyle: AppTextStyles.bodyMd(color: AppColors.onSurfaceVariant),
+        helperStyle: AppTextStyles.bodySm(color: AppColors.onSurfaceVariant),
         errorStyle: AppTextStyles.bodySm(color: AppColors.error),
         prefixIconColor: AppColors.onSurfaceVariant,
         suffixIconColor: AppColors.onSurfaceVariant,
@@ -171,10 +161,7 @@ abstract final class AppTheme {
   static OutlineInputBorder _inputBorder(Color color) {
     return OutlineInputBorder(
       borderRadius: BorderRadius.circular(AppDimensions.radius12.r),
-      borderSide: BorderSide(
-        color: color,
-        width: AppDimensions.borderWidth.w,
-      ),
+      borderSide: BorderSide(color: color, width: AppDimensions.borderWidth.w),
     );
   }
 }

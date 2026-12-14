@@ -36,7 +36,6 @@ class HistoryPage extends StatelessWidget {
 
               // Reserved slot for the future insights card between Trends and
               // Measurement Logs. Intentionally empty in Phase 1.
-
               SizedBox(height: AppDimensions.space24.h),
               // PHASE 1: Measurement Logs go here.
             ],

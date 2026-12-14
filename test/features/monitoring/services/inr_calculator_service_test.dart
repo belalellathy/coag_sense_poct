@@ -66,16 +66,13 @@ void main() {
         final result = service.calculateInr(ptSeconds);
 
         expect(result.isLeft(), isTrue);
-        result.match(
-          (failure) {
-            expect(failure, isA<InvalidPtFailure>());
-            expect(failure.message, isNotEmpty);
-            if (ptSeconds.isFinite) {
-              expect((failure as InvalidPtFailure).ptSeconds, ptSeconds);
-            }
-          },
-          (_) => fail('Expected a failure for PT $ptSeconds'),
-        );
+        result.match((failure) {
+          expect(failure, isA<InvalidPtFailure>());
+          expect(failure.message, isNotEmpty);
+          if (ptSeconds.isFinite) {
+            expect((failure as InvalidPtFailure).ptSeconds, ptSeconds);
+          }
+        }, (_) => fail('Expected a failure for PT $ptSeconds'));
       });
     }
   });
@@ -125,10 +122,7 @@ void main() {
       const custom = InrCalculatorService(isi: 2);
       const ptSeconds = 23.46;
 
-      expect(
-        custom.calculateInr(ptSeconds).getOrElse((_) => double.nan),
-        4.0,
-      );
+      expect(custom.calculateInr(ptSeconds).getOrElse((_) => double.nan), 4.0);
     });
 
     test('changing the decimal places changes rounding', () {

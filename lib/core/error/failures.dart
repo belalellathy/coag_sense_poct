@@ -8,6 +8,9 @@ abstract class Failure extends Equatable {
   const Failure(this.message);
 
   /// Human-readable, user-presentable description of what went wrong.
+  ///
+  /// Auth and profile failures never put their [message] in the UI; views and
+  /// controllers map their typed reason to a centralized string instead.
   final String message;
 
   @override
@@ -24,4 +27,46 @@ final class InvalidPtFailure extends Failure {
 
   @override
   List<Object?> get props => [ptSeconds, message];
+}
+
+/// Typed reasons for authentication failures.
+enum AuthFailureReason {
+  invalidEmail,
+  invalidCredentials,
+  emailAlreadyInUse,
+  weakPassword,
+  networkError,
+  tooManyRequests,
+  userDisabled,
+  operationNotAllowed,
+  unknown,
+}
+
+/// An authentication failure that carries a reason, not a raw provider error.
+final class AuthFailure extends Failure {
+  const AuthFailure(this.reason) : super('Authentication request failed');
+
+  final AuthFailureReason reason;
+
+  @override
+  List<Object?> get props => [reason, message];
+}
+
+/// Typed reasons for profile failures.
+enum ProfileFailureReason {
+  notFound,
+  malformed,
+  permissionDenied,
+  networkError,
+  unknown,
+}
+
+/// A patient profile read or write failure.
+final class ProfileFailure extends Failure {
+  const ProfileFailure(this.reason) : super('Profile request failed');
+
+  final ProfileFailureReason reason;
+
+  @override
+  List<Object?> get props => [reason, message];
 }

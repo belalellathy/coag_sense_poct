@@ -70,3 +70,7 @@ key.properties
 
 # Google service account credentials
 *service-account*.json
+
+
+#Docs
+docs/

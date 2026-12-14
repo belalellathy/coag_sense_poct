@@ -8,6 +8,8 @@ import '../../../core/theme/app_text_styles.dart';
 import '../../../core/theme/status_colors.dart';
 import '../../../core/widgets/status_pill.dart';
 import '../../../core/widgets/tabular_number_text.dart';
+import '../../../injection_container.dart';
+import '../../auth/controllers/auth_session_controller.dart';
 import 'main_shell_page.dart';
 
 @RoutePage()
@@ -37,6 +39,13 @@ class LiveMonitorPage extends StatelessWidget {
                       MainTab.history.index,
                     ),
                     child: const Text(AppStrings.historyLinkLabel),
+                  ),
+                  // TEMPORARY: testing sign-out; replace with a Profile/Settings
+                  // view.
+                  IconButton(
+                    onPressed: () => getIt<AuthSessionController>().signOut(),
+                    tooltip: AppStrings.signOutAction,
+                    icon: const Icon(Icons.logout),
                   ),
                 ],
               ),

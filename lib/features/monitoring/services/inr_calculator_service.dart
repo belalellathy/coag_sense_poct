@@ -13,7 +13,7 @@ import '../../../core/error/failures.dart';
 /// injected through the constructor (defaulting to [CoagulationConstants]) so
 /// patient-specific calibration can be supplied later.
 ///
-/// Extension point: future AI prediction logic will be called from here. It is
+/// Extension point: future prediction logic will be called from here. It is
 /// not implemented in this phase.
 class InrCalculatorService {
   const InrCalculatorService({

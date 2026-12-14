@@ -75,6 +75,22 @@ class MainShellRoute extends PageRouteInfo<void> {
 }
 
 /// generated route for
+/// [SessionErrorPage]
+class SessionErrorRoute extends PageRouteInfo<void> {
+  const SessionErrorRoute({List<PageRouteInfo>? children})
+    : super(SessionErrorRoute.name, initialChildren: children);
+
+  static const String name = 'SessionErrorRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      return const SessionErrorPage();
+    },
+  );
+}
+
+/// generated route for
 /// [SignInPage]
 class SignInRoute extends PageRouteInfo<void> {
   const SignInRoute({List<PageRouteInfo>? children})
@@ -86,6 +102,22 @@ class SignInRoute extends PageRouteInfo<void> {
     name,
     builder: (data) {
       return const SignInPage();
+    },
+  );
+}
+
+/// generated route for
+/// [SplashPage]
+class SplashRoute extends PageRouteInfo<void> {
+  const SplashRoute({List<PageRouteInfo>? children})
+    : super(SplashRoute.name, initialChildren: children);
+
+  static const String name = 'SplashRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      return const SplashPage();
     },
   );
 }

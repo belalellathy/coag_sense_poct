@@ -5,6 +5,15 @@ import 'package:get_it/get_it.dart';
 
 import 'core/error/exceptions.dart';
 import 'core/router/app_router.dart';
+import 'features/auth/controllers/auth_session_controller.dart';
+import 'features/auth/controllers/create_account_controller.dart';
+import 'features/auth/controllers/sign_in_controller.dart';
+import 'features/auth/repositories/auth_repository.dart';
+import 'features/auth/repositories/firebase_auth_repository.dart';
+import 'features/auth/repositories/firebase_profile_repository.dart';
+import 'features/auth/repositories/profile_repository.dart';
+import 'features/auth/services/auth_formatter.dart';
+import 'features/auth/services/profile_validation_service.dart';
 import 'features/monitoring/services/inr_calculator_service.dart';
 
 // Layer rules (MVC + Service + Repository):
@@ -15,11 +24,12 @@ import 'features/monitoring/services/inr_calculator_service.dart';
 //   repositories or services. They talk to controllers only.
 // - Controllers (controllers/): Cubit (flutter_bloc), one responsibility each.
 //   They hold UI state, handle user actions, and delegate business logic to
-//   services and data access to repositories.
+//   services and data access to repositories. They never import Firebase.
 // - Services (services/): business logic and calculations, pure Dart where
-//   possible, no Flutter UI imports.
+//   possible, no Flutter UI or Firebase imports.
 // - Repositories (repositories/): abstract contract plus swappable
 //   implementations (Firebase vs local/mock), registered here in get_it.
+//   Firebase types and error codes never leave the Firebase implementations.
 // - Error handling stays Either<Failure, T> via fpdart.
 
 /// Service locator for the app.
@@ -48,11 +58,46 @@ Future<void> initDependencies() async {
     () => FirebaseDatabase.instanceFor(app: app, databaseURL: databaseUrl),
   );
 
-  // --------------------------------------------------------------- Monitoring
-  getIt.registerLazySingleton<InrCalculatorService>(
-    InrCalculatorService.new,
+  // -------------------------------------------------------------------- Auth
+  getIt.registerLazySingleton<AuthRepository>(
+    () => FirebaseAuthRepository(getIt<FirebaseAuth>()),
+  );
+  getIt.registerLazySingleton<ProfileRepository>(
+    () => FirebaseProfileRepository(getIt<FirebaseDatabase>()),
+  );
+  getIt.registerLazySingleton<ProfileValidationService>(
+    () => const ProfileValidationService(),
+  );
+  getIt.registerLazySingleton<AuthFormatter>(() => const AuthFormatter());
+
+  getIt.registerLazySingleton<AuthSessionController>(
+    () => AuthSessionController(
+      getIt<AuthRepository>(),
+      getIt<ProfileRepository>(),
+    ),
+  );
+  getIt.registerFactory<SignInController>(
+    () => SignInController(
+      getIt<AuthRepository>(),
+      getIt<AuthFormatter>(),
+      getIt<ProfileValidationService>(),
+    ),
+  );
+  getIt.registerFactory<CreateAccountController>(
+    () => CreateAccountController(
+      session: getIt<AuthSessionController>(),
+      authRepository: getIt<AuthRepository>(),
+      profileRepository: getIt<ProfileRepository>(),
+      formatter: getIt<AuthFormatter>(),
+      validation: getIt<ProfileValidationService>(),
+    ),
   );
 
+  // --------------------------------------------------------------- Monitoring
+  getIt.registerLazySingleton<InrCalculatorService>(InrCalculatorService.new);
+
   // ------------------------------------------------------------------ Routing
-  getIt.registerLazySingleton<AppRouter>(AppRouter.new);
+  getIt.registerLazySingleton<AppRouter>(
+    () => AppRouter(getIt<AuthSessionController>()),
+  );
 }

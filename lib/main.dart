@@ -1,3 +1,4 @@
+import 'package:auto_route/auto_route.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:material_ui/material_ui.dart';
@@ -9,6 +10,7 @@ import 'core/error/exceptions.dart';
 import 'core/router/app_router.dart';
 import 'core/theme/app_text_styles.dart';
 import 'core/theme/app_theme.dart';
+import 'features/auth/controllers/auth_session_controller.dart';
 import 'injection_container.dart';
 
 Future<void> main() async {
@@ -24,13 +26,19 @@ Future<void> main() async {
     return;
   }
 
-  runApp(CoagSenseApp(router: getIt<AppRouter>()));
+  runApp(
+    CoagSenseApp(
+      router: getIt<AppRouter>(),
+      session: getIt<AuthSessionController>(),
+    ),
+  );
 }
 
 class CoagSenseApp extends StatelessWidget {
-  const CoagSenseApp({required this.router, super.key});
+  const CoagSenseApp({required this.router, required this.session, super.key});
 
   final AppRouter router;
+  final AuthSessionController session;
 
   @override
   Widget build(BuildContext context) {
@@ -48,7 +56,9 @@ class CoagSenseApp extends StatelessWidget {
           theme: AppTheme.light(),
           themeAnimationDuration: AppMotion.stateChange,
           themeAnimationCurve: AppMotion.stateChangeCurve,
-          routerConfig: router.config(),
+          routerConfig: router.config(
+            reevaluateListenable: ReevaluateListenable.stream(session.stream),
+          ),
         );
       },
     );
@@ -85,20 +95,14 @@ class FirebaseConfigErrorApp extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
-                      AppStrings.appName,
-                      style: AppTextStyles.headlineMd(),
-                    ),
+                    Text(AppStrings.appName, style: AppTextStyles.headlineMd()),
                     SizedBox(height: AppDimensions.space24.h),
                     Text(
                       AppStrings.configurationErrorTitle,
                       style: AppTextStyles.headlineMd(),
                     ),
                     SizedBox(height: AppDimensions.space8.h),
-                    SelectableText(
-                      message,
-                      style: AppTextStyles.bodyMd(),
-                    ),
+                    SelectableText(message, style: AppTextStyles.bodyMd()),
                   ],
                 ),
               ),

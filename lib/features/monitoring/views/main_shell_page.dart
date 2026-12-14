@@ -20,10 +20,7 @@ class MainShellPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return AutoTabsScaffold(
       routes: const [LiveMonitorRoute(), HistoryRoute()],
-      animationDuration: respectReducedMotion(
-        context,
-        AppMotion.surfaceEnter,
-      ),
+      animationDuration: respectReducedMotion(context, AppMotion.surfaceEnter),
       animationCurve: AppMotion.surfaceEnterCurve,
       bottomNavigationBuilder: (context, tabsRouter) {
         return _MainBottomNav(
