@@ -28,6 +28,15 @@ String profileFailureMessage(ProfileFailureReason reason) {
   };
 }
 
+String readingsFailureMessage(ReadingsFailureReason reason) {
+  return switch (reason) {
+    ReadingsFailureReason.permissionDenied ||
+    ReadingsFailureReason.networkError ||
+    ReadingsFailureReason.malformed ||
+    ReadingsFailureReason.unknown => AppStrings.readingsLoadFailed,
+  };
+}
+
 /// Maps any expected [Failure] to a calm, user-facing message.
 String failureMessage(Failure failure) {
   if (failure is AuthFailure) {
@@ -35,6 +44,9 @@ String failureMessage(Failure failure) {
   }
   if (failure is ProfileFailure) {
     return profileFailureMessage(failure.reason);
+  }
+  if (failure is ReadingsFailure) {
+    return readingsFailureMessage(failure.reason);
   }
   return AppStrings.unknownError;
 }

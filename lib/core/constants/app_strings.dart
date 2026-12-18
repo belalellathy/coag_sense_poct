@@ -18,7 +18,6 @@ abstract final class AppStrings {
   static const String latestReadingLabel = 'Latest reading';
   static const String secondsUnit = 'sec';
   static const String inrUnit = 'INR';
-  static const String previewRiskStatesLabel = 'Preview Risk States';
   static const String baselineAlignmentCopy =
       'Readings align with your calibrated baseline.';
 
@@ -26,6 +25,48 @@ abstract final class AppStrings {
   static const String statusNormal = 'Normal';
   static const String statusClottingRisk = 'Clotting Risk';
   static const String statusBleedingRisk = 'Bleeding Risk';
+
+  // Live Monitor
+  static const String greetingMorning = 'Good morning';
+  static const String greetingAfternoon = 'Good afternoon';
+  static const String greetingEvening = 'Good evening';
+  static const String lastUpdatedPrefix = 'Last updated: ';
+  static const String noReadingsYet = 'No readings yet';
+  static const String connectionSynced = 'Synced via Firebase';
+  static const String connectionOffline = 'Offline';
+  static const String sensorBannerCopy =
+      'Insert test strip & press start on your POCT device to sync new '
+      'readings automatically.';
+  static const String ptLabel = 'PT';
+  static const String inrLabel = 'INR';
+  static const String ptCaption = 'Prothrombin Time';
+  static const String inrCaption = 'Intl. Norm. Ratio';
+  static const String liveBadgeLabel = 'Live';
+  static const String lastReadingBadgeLabel = 'Last reading';
+  static const String emptyValue = '--';
+  static const String statusCardNormalTitle = 'Status: Normal Coagulation';
+  static const String statusCardClottingTitle = 'Status: Clotting Risk';
+  static const String statusCardBleedingTitle = 'Status: Bleeding Risk';
+  static const String clottingStatusCopy =
+      "Recent readings suggest faster clotting than your reference range. "
+      "Follow your clinician's guidance.";
+  static const String bleedingStatusCopy =
+      "Recent readings suggest slower clotting than your reference range. "
+      "Follow your clinician's guidance.";
+  static const String recentReadingsTitle = 'Recent 5 Readings';
+  static const String recentReadingsSubtitle =
+      'Synced from Firebase Realtime DB';
+  static const String recentReadingsMockSubtitle = 'Simulated readings (debug)';
+  static String ptDeltaLine(String delta, String baseline) =>
+      '${delta}s vs $baseline base';
+  static String inrDeltaLine(String delta, String baseline) =>
+      '$delta vs $baseline base';
+  static const String invalidReadingNotice = 'Latest reading was invalid.';
+  static const String readingsLoadFailed =
+      "We couldn't load your readings. Check your connection and try again.";
+  static const String chartSemanticsLabel = 'INR trend for recent readings';
+  static const String connectionPillSemanticsLabel = 'Connection status';
+  static const String statusCardSemanticsLabel = 'Coagulation status';
 
   // Sign in
   static const String signInTitle = 'Sign In';
@@ -88,6 +129,8 @@ abstract final class AppStrings {
 
   // Validation errors
   static const String invalidEmail = 'Enter a valid email address.';
+  static String emailTooLong(int maximum) =>
+      'Use $maximum characters or fewer for your email.';
   static const String signInPasswordRequired = 'Enter your password.';
   static const String weakPassword =
       'Password is too weak. Use at least 6 characters.';
@@ -126,4 +169,34 @@ abstract final class AppStrings {
 
   // Configuration failure screen
   static const String configurationErrorTitle = 'Configuration error';
+
+  // History
+  static const String historyConnectionSynced = 'Synced';
+  static const String historyTrendsTitle = 'PT & INR Trends';
+  static const String historyMetricPt = 'PT (s)';
+  static const String historyFilterDay = 'Day';
+  static const String historyFilterWeek = 'Week';
+  static const String historyFilterMonth = 'Month';
+  static const String historyBaselineLabel = 'Baseline';
+  static const String historyNormalBandLabel = 'Normal Therapeutic Zone';
+  static const String historyNoReadings = 'No readings in this range.';
+  static const String historyLogsTitle = 'Measurement Logs';
+  static const String historyShowMore = 'Show more';
+  static const String statusInvalid = 'Invalid';
+  static String historyBaselineSubtitle(
+    String fullName,
+    String ptSeconds,
+    String inr,
+  ) => '$fullName · Baseline PT $ptSeconds / INR $inr';
+  static String historyEntriesCount(int count) =>
+      count == 1 ? '1 entry' : '$count entries';
+  static String historyLogLine(String pt, String inr) =>
+      '$ptLabel $pt • $inrLabel $inr';
+  static String historyChartSemanticsLabel(String metric, int count) =>
+      '$metric trend chart, $count readings';
+  static String historyLogRowSemanticsLabel(
+    String timestamp,
+    String valueLine,
+    String status,
+  ) => '$timestamp, $valueLine, $status';
 }

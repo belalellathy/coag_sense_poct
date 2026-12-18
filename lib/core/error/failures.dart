@@ -61,6 +61,24 @@ enum ProfileFailureReason {
   unknown,
 }
 
+/// Typed reasons for PT reading failures.
+enum ReadingsFailureReason {
+  permissionDenied,
+  networkError,
+  malformed,
+  unknown,
+}
+
+/// A PT readings read failure.
+final class ReadingsFailure extends Failure {
+  const ReadingsFailure(this.reason) : super('Readings request failed');
+
+  final ReadingsFailureReason reason;
+
+  @override
+  List<Object?> get props => [reason, message];
+}
+
 /// A patient profile read or write failure.
 final class ProfileFailure extends Failure {
   const ProfileFailure(this.reason) : super('Profile request failed');

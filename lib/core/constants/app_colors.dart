@@ -57,6 +57,8 @@ abstract final class AppColors {
   // Elevation artifacts
   static const Color shadow = Color(0xFF0F172A);
   static const Color scrim = Color(0xFF0F172A);
+  static const double subtleShadowOpacity = 0.08;
+  static const double gridLineOpacity = 0.5;
 
   // Semantic status colors — reserved exclusively for coagulation status and
   // therapeutic-range indicators. Never use these for generic UI states.

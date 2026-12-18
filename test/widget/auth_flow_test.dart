@@ -38,8 +38,9 @@ void main() {
 
     await tester.pumpAndSettle();
 
-    expect(find.text(AppStrings.liveMonitorTabLabel), findsNWidgets(2));
+    expect(find.text(AppStrings.liveMonitorTabLabel), findsOneWidget);
     expect(find.text(AppStrings.historyTabLabel), findsOneWidget);
+    expect(find.text(AppStrings.sensorBannerCopy), findsOneWidget);
     expect(find.byTooltip(AppStrings.signOutAction), findsOneWidget);
     expect(find.text(AppStrings.signInTitle), findsNothing);
   });
@@ -56,7 +57,7 @@ void main() {
 
     await tester.tap(find.text(AppStrings.liveMonitorTabLabel).last);
     await tester.pumpAndSettle();
-    expect(find.text(AppStrings.statusNormal), findsOneWidget);
+    expect(find.text(AppStrings.sensorBannerCopy), findsOneWidget);
   });
 
   testWidgets('sign out from the temporary button returns to Sign In', (
@@ -131,7 +132,8 @@ void main() {
     await tester.tap(find.text(AppStrings.loginButton));
     await tester.pumpAndSettle();
 
-    expect(find.text(AppStrings.liveMonitorTabLabel), findsNWidgets(2));
+    expect(find.text(AppStrings.liveMonitorTabLabel), findsOneWidget);
+    expect(find.text(AppStrings.sensorBannerCopy), findsOneWidget);
   });
 
   testWidgets('wrong password shows the calm credentials message', (

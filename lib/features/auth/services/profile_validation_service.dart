@@ -18,6 +18,9 @@ class ProfileValidationService {
     if (trimmed.isEmpty || !_emailPattern.hasMatch(trimmed)) {
       return AppStrings.invalidEmail;
     }
+    if (trimmed.length > ProfileConstants.emailMaxLength) {
+      return AppStrings.emailTooLong(ProfileConstants.emailMaxLength);
+    }
     return null;
   }
 

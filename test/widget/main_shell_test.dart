@@ -41,10 +41,9 @@ void main() {
     await pumpAuthApp(tester, initialUser: testUser, profile: testProfile);
     await tester.pumpAndSettle();
 
-    // Live Monitor appears as both the page title and the tab label.
-    expect(find.text(AppStrings.liveMonitorTabLabel), findsNWidgets(2));
+    expect(find.text(AppStrings.liveMonitorTabLabel), findsOneWidget);
     expect(find.text(AppStrings.historyTabLabel), findsOneWidget);
-    expect(find.text(AppStrings.statusNormal), findsOneWidget);
+    expect(find.text(AppStrings.sensorBannerCopy), findsOneWidget);
 
     await tester.tap(find.text(AppStrings.historyTabLabel));
     await tester.pumpAndSettle();
@@ -56,6 +55,6 @@ void main() {
     await tester.pumpAndSettle();
 
     // Live Monitor content is retained when returning to the first tab.
-    expect(find.text(AppStrings.statusNormal), findsOneWidget);
+    expect(find.text(AppStrings.sensorBannerCopy), findsOneWidget);
   });
 }

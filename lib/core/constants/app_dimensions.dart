@@ -37,4 +37,12 @@ abstract final class AppDimensions {
   static const double buttonHeight = 48;
   static const double navItemHeight = 48;
   static const double bottomNavVerticalPadding = 8;
+
+  // Chart
+  static const double chartHeight = 160;
+  static const double chartAxisLabelReservedSize = 24;
+  static const double historyChartHeight = 200;
+  static const double chartLeftAxisReservedWidth = 36;
+  static const double historyTooltipMaxWidth = 170;
+  static const double historyChartLabelHeight = 20;
 }

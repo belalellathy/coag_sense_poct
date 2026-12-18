@@ -7,6 +7,7 @@ abstract final class ProfileConstants {
   static const int maximumAge = 120;
   static const int minimumPasswordLength = 6;
   static const int maximumFullNameLength = 100;
+  static const int emailMaxLength = 254;
 
   static const String genderMale = 'Male';
   static const String genderFemale = 'Female';

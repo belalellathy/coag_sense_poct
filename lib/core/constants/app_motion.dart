@@ -14,4 +14,7 @@ abstract final class AppMotion {
   /// Surfaces leaving the viewport.
   static const Duration surfaceExit = Duration(milliseconds: 150);
   static const Curve surfaceExitCurve = Cubic(0.3, 0, 1, 1);
+
+  /// Gentle opacity pulse for the live sync dot.
+  static const Duration livePulse = Duration(seconds: 2);
 }

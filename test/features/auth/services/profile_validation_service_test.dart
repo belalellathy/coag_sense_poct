@@ -3,6 +3,11 @@ import 'package:coag_sense_poct/core/constants/profile_constants.dart';
 import 'package:coag_sense_poct/features/auth/services/profile_validation_service.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+String _emailOfLength(int length) {
+  const domain = '@clinic.org';
+  return '${'a' * (length - domain.length)}$domain';
+}
+
 void main() {
   const service = ProfileValidationService();
 
@@ -24,6 +29,22 @@ void main() {
         expect(service.validateEmail(email), AppStrings.invalidEmail);
       });
     }
+
+    test('accepts exactly the maximum length', () {
+      final email = _emailOfLength(ProfileConstants.emailMaxLength);
+
+      expect(email.length, ProfileConstants.emailMaxLength);
+      expect(service.validateEmail(email), isNull);
+    });
+
+    test('rejects one character over the maximum', () {
+      final email = _emailOfLength(ProfileConstants.emailMaxLength + 1);
+
+      expect(
+        service.validateEmail(email),
+        AppStrings.emailTooLong(ProfileConstants.emailMaxLength),
+      );
+    });
   });
 
   group('password', () {
